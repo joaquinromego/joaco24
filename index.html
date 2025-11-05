@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practico 6</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card">
+            <h2>Ejercicio 06: Clasificador de Rangos</h2>
+            <p class="p1">¿Dónde está tu número?</p>
+
+            <div class="instructions">
+                <h3>Instrucciones</h3>
+                <p>Este ejercicio clasifica cualquier número en cinco zonas: </p>
+                <ol>
+                    <li> <b>ANTES</b> de los rangos (menor que 100)</li>
+                    <li> Dentro del <b>PRIMER rango</b> (100 a 300)</li>
+                    <li> <b>ENTRE</b> los rangos (301 a 499) — ¡Zona no válida!</li>
+                    <li> Dentro del <b>SEGUNDO rango</b> (500 a 800)</li>
+                    <li> <b>SUPERA</b> los rangos (mayor que 800)</li>
+                </ol>
+            </div>
+  
+            <div class="question-box">
+                <label for="user-input">Introduce el valor numérico:</label>
+                <input type="number" id="user-input" placeholder="Escribe aquí el número">
+            </div>
+
+            <div class="result-box" id="resultBox">
+                <p id="mensaje">Haz clic en el botón para clasificar el número.</p>
+            </div>
+
+            <button id="verificarBtn">¡Clasificar!</button>
+        </div>
+    </div>
+    
+    <script> 
+const mensajeElemento = document.getElementById("mensaje");
+const verificarBtn = document.getElementById("verificarBtn");
+const resultBox = document.getElementById("resultBox");
+
+const userInput = document.getElementById("user-input");
+
+function verificarRango() {
+    resultBox.classList.remove('success', 'error','medio','mayor','antes');
+    mensajeElemento.textContent = " ";
+
+let numero = parseInt(userInput.value);
+
+    if (isNaN(numero)) {
+        mensajeElemento.textContent = "Por favor, introduce un número válido.";
+        resultBox.classList.add('error');
+    }
+    else if (numero <100) {
+        mensajeElemento.textContent = `El valor ${numero} está ANTES de los rangos válidos.`;
+        resultBox.classList.add('antes'); 
+    }
+    else if (numero >= 100 && numero <= 300) {
+        mensajeElemento.textContent = `El valor ${numero} está DENTRO del primer rango 100-300.`;
+        resultBox.classList.add('success'); 
+    } 
+    else if (numero >300 && numero <500) {
+        mensajeElemento.textContent = `El valor ${numero} está ENTRE los rangos (301-499).`;
+        resultBox.classList.add('medio');
+    }
+    else if (numero >= 500 && numero <= 800) {
+        mensajeElemento.textContent = `El valor ${numero} está dentro del rango 500-800.`;
+        resultBox.classList.add('success');
+    }
+    else {
+        mensajeElemento.textContent = `El valor ${numero} SUPERA los rangos válidos`;
+        resultBox.classList.add('mayor');
+    }
+}
+
+verificarBtn.addEventListener("click", verificarRango);
+</script>
+    
+</body>
